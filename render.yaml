@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: labnex-diagnostics
+    runtime: docker
+    plan: free # Change to "starter" if you need more resources
+    envVars:
+      - key: DB_URL
+        sync: false # Set this in Render dashboard (e.g., jdbc:mysql://hostname:port/dbname)
+      - key: DB_USERNAME
+        sync: false # Set this in Render dashboard
+      - key: DB_PASSWORD
+        sync: false # Set this in Render dashboard
+      - key: MAIL_HOST
+        value: smtp.gmail.com
+      - key: MAIL_PORT
+        value: 587
+      - key: MAIL_USERNAME
+        sync: false # Your Gmail
+      - key: MAIL_PASSWORD
+        sync: false # Your Gmail App Password
+      - key: MAIL_FROM_EMAIL
+        sync: false # Same as MAIL_USERNAME
+      - key: APP_BASE_URL
+        sync: false # Your Render URL (e.g., https://labnex-diagnostics.onrender.com)

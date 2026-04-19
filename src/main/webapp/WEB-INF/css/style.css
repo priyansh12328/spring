@@ -1,0 +1,159 @@
+@charset "UTF-8";
+/* =========================================
+   🏥 LABNEX DIAGNOSTICS - MODERN THEME
+   ========================================= */
+
+:root {
+    /* Color Palette */
+    --primary: #6a1b9a;       /* Purple 600 */
+    --primary-dark: #4a148c;  /* Purple 700 */
+    --secondary: #7b1fa2;     /* Purple 500 */
+    --accent: #e1bee7;        /* Light Purple 200 */
+    
+    /* Backgrounds */
+    --bg-body: #f3f4f6;       /* Light Grey */
+    --bg-glass: rgba(255, 255, 255, 0.95);
+    
+    /* Text */
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #4a148c 0%, #6a1b9a 100%);
+    --gradient-bg: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Hospital-themed header background */
+.page-header-bg {
+    background: linear-gradient(135deg, #4a148c 0%, #6a1b9a 50%, #7b1fa2 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 60px 20px;
+    color: white;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(106, 27, 154, 0.2);
+}
+
+.page-header-bg .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* ================== COMPONENTS ================== */
+
+/* Glassmorphism Card */
+.card-glass {
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 
+                0 2px 4px -1px rgba(0, 0, 0, 0.06),
+                0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    border-radius: 1rem;
+}
+
+/* Buttons */
+.btn-primary-gradient {
+    background: var(--gradient-primary);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary-gradient:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 15px -3px rgba(106, 27, 154, 0.3);
+    color: white;
+}
+
+/* Form Inputs */
+.form-control {
+    border: 2px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    transition: all 0.2s;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+/* Navbar */
+.navbar-custom {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+/* OTP Input Boxes */
+.otp-input-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.otp-field {
+    width: 50px;
+    height: 60px;
+    text-align: center;
+    font-size: 1.5rem;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.otp-field:focus {
+    border-color: var(--primary);
+    outline: none;
+    background-color: #f0fdfa;
+}
+
+/* Status Badges */
+.badge-status {
+    padding: 0.5em 1em;
+    border-radius: 50px;
+    font-size: 0.85em;
+    font-weight: 600;
+}
+.status-pending { background: #fff7ed; color: #c2410c; border: 1px solid #ffedd5; }
+.status-approved { background: #f0fdf4; color: #15803d; border: 1px solid #dcfce7; }
+.status-completed { background: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; }
+
+/* Profile Avatar */
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    background: var(--gradient-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    border-radius: 50%;
+    margin: 0 auto;
+    box-shadow: 0 10px 15px -3px rgba(106, 27, 154, 0.3);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.6s ease-out forwards;
+}

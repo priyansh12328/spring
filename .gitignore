@@ -1,0 +1,12 @@
+target/
+.settings/
+.project
+.classpath
+.vscode/
+.sixth/
+.blackboxrules
+*.log
+ADMIN_CREDENTIALS.txt
+QUICK_REFERENCE.txt
+*.war
+*.jar

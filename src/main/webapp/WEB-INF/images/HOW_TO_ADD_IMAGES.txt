@@ -1,0 +1,46 @@
+===============================================================
+  LABNEX DIAGNOSTICS — HOW TO ADD REAL IMAGES TO YOUR PROJECT
+===============================================================
+
+Place your image files in the correct subfolder below.
+Then uncomment the <img> tag in the corresponding JSP file.
+
+FOLDER STRUCTURE:
+-----------------
+images/
+  hero/
+    hero-banner.jpg        → Homepage hero background (1920×600 px)
+    hero-doctor.png        → Doctor image on homepage (600×500 px, transparent PNG preferred)
+  
+    services/
+    blood-test.jpg         → Blood test card image (400×300 px)
+    mri-scan.jpg           → MRI scan card image   (400×300 px)
+    xray.jpg               → X-Ray card image      (400×300 px)
+    ct-scan.jpg            → CT Scan card image    (400×300 px)
+    ecg.jpg                → ECG card image        (400×300 px)
+    sonography.jpg         → Sonography card image (400×300 px)
+  
+  
+  team/
+    doctor1.jpg            → Team member photo (300×300 px square)
+    doctor2.jpg            → Team member photo (300×300 px square)
+    doctor3.jpg            → Team member photo (300×300 px square)
+
+  logo/
+    logo.png               → Main logo (200×60 px, transparent PNG)
+    logo-white.png         → White logo for dark navbar (200×60 px)
+    favicon.ico            → Browser tab icon (32×32 px)
+
+  banners/
+    about-banner.jpg       → About page top banner (1920×400 px)
+
+HOW TO USE IN ANY JSP:
+-----------------------
+<img src="${pageContext.request.contextPath}/images/hero/hero-doctor.png" alt="Doctor">
+<img src="${pageContext.request.contextPath}/images/logo/logo.png" alt="Labnex Logo">
+<img src="${pageContext.request.contextPath}/images/services/blood-test.jpg" alt="Blood Test">
+
+IMPORTANT: The /images/** path is already registered in AppConfig.java.
+Just drop your images in the right subfolder and you're done!
+
+===============================================================
