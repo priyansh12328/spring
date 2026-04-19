@@ -13,14 +13,15 @@
         .form-section h3 { color: #1a237e; margin-bottom: 18px; font-size: 18px; }
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; color: #555; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
-        .form-group input, .form-group select { width: 100%; padding: 10px 14px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px; outline: none; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 14px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px; outline: none; }
+        .form-group textarea { resize: vertical; min-height: 80px; font-family: 'Segoe UI', Tahoma, sans-serif; }
         .form-group input:focus { border-color: #1a237e; }
         .tests-checkboxes { max-height: 180px; overflow-y: auto; border: 2px solid #e0e0e0; border-radius: 8px; padding: 10px 14px; }
         .tests-checkboxes label { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; color: #555; cursor: pointer; }
         .tests-checkboxes label:hover { color: #1a237e; }
         .tests-checkboxes input[type="checkbox"] { width: auto; }
-        .btn { padding: 11px 22px; background: #1a237e; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; width: 100%; }
-        .btn:hover { background: #283593; }
+        .btn { padding: 11px 22px; background: linear-gradient(135deg, #2e7d32, #388e3c); color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; width: 100%; box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3); transition: all 0.2s; }
+        .btn:hover { background: linear-gradient(135deg, #388e3c, #43a047); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(46, 125, 50, 0.4); }
         .table-section { flex: 1; }
         .page-header h2 { color: #1a237e; font-size: 24px; margin-bottom: 22px; }
         table { width: 100%; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
@@ -69,11 +70,11 @@
                             
                             <div class="form-group">
                                 <label>Package Name <span style="color:red;">*</span></label>
-                                <input type="text" name="packageName" id="packageName" placeholder="Full Body Checkup" value="${editPackage.packageName}" required>
+                                <input type="text" name="packageName" id="packageName" placeholder="Full Body Checkup" value="${editPackage.packageName}" pattern="[A-Za-z][A-Za-z0-9\s]*" title="❌ Package name must start with a letter. Numbers and spaces allowed afterwards." required>
                             </div>
                             <div class="form-group">
                                 <label>Description</label>
-                                <input type="text" name="description" id="description" placeholder="Comprehensive health checkup" value="${editPackage.description}">
+                                <textarea name="description" id="description" placeholder="Comprehensive health checkup&#10;Include test names separated by line breaks">${editPackage.description}</textarea>
                             </div>
                             <div class="form-group">
                                 <label>Package Price (₹) <span style="color:red;">*</span></label>
@@ -100,7 +101,7 @@
                                 </div>
                             </div>
                             <button type="submit" class="btn">💾 Update Package</button>
-                            <a href="${pageContext.request.contextPath}/admin/packages" style="display: inline-block; width: 100%; padding: 11px; margin-top: 10px; background: #6c757d; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; text-align: center; text-decoration: none;">Cancel</a>
+                            <a href="${pageContext.request.contextPath}/admin/packages" style="display: inline-block; width: 100%; padding: 11px; margin-top: 10px; background: linear-gradient(135deg, #f57c00, #fb8c00); color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; text-align: center; text-decoration: none; box-shadow: 0 4px 12px rgba(245, 124, 0, 0.3); transition: all 0.2s;" onmouseover="this.style.boxShadow='0 6px 16px rgba(245, 124, 0, 0.4)'; this.style.transform='translateY(-2px)';" onmouseout="this.style.boxShadow='0 4px 12px rgba(245, 124, 0, 0.3)'; this.style.transform='translateY(0)';">🔙 Cancel</a>
                         </form>
                     </c:when>
                     <c:otherwise>
@@ -110,11 +111,11 @@
                             
                             <div class="form-group">
                                 <label>Package Name <span style="color:red;">*</span></label>
-                                <input type="text" name="packageName" id="packageName" placeholder="Full Body Checkup" required>
+                                <input type="text" name="packageName" id="packageName" placeholder="Full Body Checkup" pattern="[A-Za-z][A-Za-z0-9\s]*" title="❌ Package name must start with a letter. Numbers and spaces allowed afterwards." required>
                             </div>
                             <div class="form-group">
                                 <label>Description</label>
-                                <input type="text" name="description" id="description" placeholder="Comprehensive health checkup">
+                                <textarea name="description" id="description" placeholder="Comprehensive health checkup&#10;Include test names separated by line breaks"></textarea>
                             </div>
                             <div class="form-group">
                                 <label>Package Price (₹) <span style="color:red;">*</span></label>
@@ -193,9 +194,15 @@
             const packageName = document.getElementById("packageName").value.trim();
             const price = document.getElementById("price").value;
 
-            // Validate package name
+            // ✅ Validate package name
             if (!packageName || packageName.length < 3) {
                 alert("❌ Package name must be at least 3 characters long");
+                return false;
+            }
+
+            // ✅ Check if package name contains only alphabetic characters and spaces - NO NUMBERS!
+            if (!/^[a-zA-Z\s]+$/.test(packageName)) {
+                alert("❌ ⚠️ ERROR: Package name can ONLY contain alphabetic characters and spaces.\n\n❌ NO NUMBERS allowed!\n❌ NO special characters allowed!");
                 return false;
             }
 
@@ -207,6 +214,33 @@
 
             return true;
         }
+
+        // Add COMPLETE number blocking - prevent numbers from being entered at all
+        document.addEventListener("DOMContentLoaded", function() {
+            const packageNameInput = document.getElementById("packageName");
+            if (packageNameInput) {
+                // Block number keys (0-9) and special characters completely on keypress
+                packageNameInput.addEventListener("keypress", function(e) {
+                    const char = String.fromCharCode(e.which);
+                    // Allow ONLY letters and space - BLOCK everything else including numbers
+                    if (!/[a-zA-Z\s]/.test(char)) {
+                        e.preventDefault();
+                        return false;
+                    }
+                });
+                
+                // Remove any non-alphabetic characters that somehow got in (copy-paste protection)
+                packageNameInput.addEventListener("input", function() {
+                    const original = this.value;
+                    this.value = this.value.replace(/[^a-zA-Z\s]/g, "");
+                    
+                    // If value changed, show the user we blocked something
+                    if (original !== this.value && original.length > this.value.length) {
+                        // Silently remove invalid characters
+                    }
+                });
+            }
+        });
     </script>
 
 </body>
